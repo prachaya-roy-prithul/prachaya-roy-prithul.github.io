@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neutron Generation Time and Delayed-Neutron Fraction versus Control-Drum Position in a BeO-Reflected Space Fission Core: IFP Monte Carlo, Pulse Response and Surrogate Modelling | Prachaya Roy Prithul</title>
+<meta name="description" content="How quickly a reactor&#x27;s power can change is set by two numbers: the fraction of neutrons
+that are released late, after fission (the delayed-neutron fraction, βeff), and the
+average time between one neutron generation and the next (the generation time, Λ). This
+study computes both for NEP-FC, a">
+<meta name="author" content="Prachaya Roy Prithul">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='#142538'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='#8fb3d6'/%3E%3Cg fill='none' stroke='#8fb3d6' stroke-width='1.6'%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4' transform='rotate%2860 16 16%29'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4' transform='rotate%28120 16 16%29'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../">Prachaya Roy Prithul</a>
+  <nav class="menu" aria-label="Main">
+    <a href="../../">Home</a><a href="../../research/" class="on" aria-current="page">Research</a><a href="../../publications/">Publications</a><a href="../../cv/">CV</a><a href="../../contact/">Contact</a>
+    <button class="mode" id="mode" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<article class="view"><aside class="toc"><p class="toch">Contents</p><a href="#p2-abstract">Abstract</a><a href="#p2-1-introduction">1. Introduction</a><a href="#p2-2-reactor-model-and-methods">2. Reactor model and methods</a><a href="#p2-3-results">3. Results</a><a href="#p2-4-scope-and-limitations">4. Scope and limitations</a><a href="#p2-5-conclusions">5. Conclusions</a><a class="back" href="../">All research</a></aside><div class="body"><nav class="mtoc" aria-label="Contents"><a href="#p2-abstract">Abstract</a><a href="#p2-1-introduction">1. Introduction</a><a href="#p2-2-reactor-model-and-methods">2. Reactor model and methods</a><a href="#p2-3-results">3. Results</a><a href="#p2-4-scope-and-limitations">4. Scope and limitations</a><a href="#p2-5-conclusions">5. Conclusions</a></nav><h1>Neutron Generation Time and Delayed-Neutron Fraction versus Control-Drum Position in a BeO-Reflected Space Fission Core: IFP Monte Carlo, Pulse Response and Surrogate Modelling</h1>
+<p class="byline"><strong>Prachaya Roy Prithul</strong> · Independent research · 2026</p>
+<p class="kw"><strong>Keywords:</strong> space nuclear power, reactor kinetics, neutron generation time, delayed neutrons, control drums, Monte Carlo, OpenMC, Gaussian processes</p>
+<section class="abstract"><h2 id="p2-abstract">Abstract</h2>
+<p>How quickly a reactor's power can change is set by two numbers: the fraction of neutrons
+that are released late, after fission (the delayed-neutron fraction, β<sub>eff</sub>), and the
+average time between one neutron generation and the next (the generation time, Λ). This
+study computes both for NEP-FC, a self-designed 500 kWth space reactor surrounded by a beryllium-oxide
+reflector and controlled by ten rotating drums. Using Monte Carlo simulation in OpenMC,
+I find that Λ grows fifteen-fold, from 40 to 600 nanoseconds, as the drums turn from fully
+in to fully out, while β<sub>eff</sub> stays constant at 0.00706. Reactor power simulations show that
+this change matters only for very fast transients close to prompt critical. Simulated
+neutron-pulse experiments show that the reactor's prompt response cannot be described by
+one or two simple decay rates. The same method applied to a simplified model of the
+KRUSTY test reactor (the KRUSTY simplified VTB model) gives β<sub>eff</sub> = 0.00692 ± 0.00004,
+in agreement with an independent Serpent result of 0.0069 for the same model.</p>
+</section><h2 id="p2-1-introduction">1. Introduction</h2>
+<p>Small space reactors are often wrapped in a thick reflector. The reflector sends escaping
+neutrons back into the core, which lets a small core keep a chain reaction going. Neutrons
+that travel into the reflector and return take longer to come back than neutrons that stay
+in the core, so the reflector can stretch the generation time. In NEP-FC the control drums
+sit inside the reflector, and turning them changes how many returning neutrons reach the
+core. This raises three questions:</p>
+<ol>
+<li>How do Λ and β<sub>eff</sub> change as the drums turn, and does the change matter during a
+   power transient?</li>
+<li>Can the reactor's prompt response to a burst of neutrons be described by a single
+   generation time?</li>
+<li>Does the same calculation reproduce an independent result for the KRUSTY simplified
+   VTB model, a simplified model of the KRUSTY space reactor ground test?</li>
+</ol>
+<h2 id="p2-2-reactor-model-and-methods">2. Reactor model and methods</h2>
+<p><strong>Reactor.</strong> NEP-FC (NEP Fast Core) is a self-designed, conceptual 500 kWth fast-spectrum
+microreactor for nuclear electric propulsion; it is not a flight design or a validated
+benchmark. It has 217 uranium-nitride fuel pins with highly enriched uranium (HEU, 93%
+U-235), a 10 cm beryllium-oxide (BeO) reflector and ten control drums, each carrying a
+120° boron-carbide absorber. At 0° the absorber faces the core; at 180° it faces away (Figure 1). All
+calculations are for a cold, zero-power, fresh-fuel core.</p>
+<figure><img src="../../figures/nepfc_geometry.png" alt="Three panels of the NEP-FC space reactor: two cross-sections with the ten numbered control drums turned toward and away from the core, and a side view" loading="lazy"><figcaption>Figure 1. The NEP-FC reactor model. (a) All drums at 0°, absorbers facing the core. (b) All drums at 180°, absorbers facing away. (c) Side view through drums 0 and 5. Red: uranium-nitride fuel; blue: helium-xenon coolant; tan: beryllium oxide; black: boron-carbide absorber.</figcaption></figure>
+<p><strong>Calculations.</strong> I ran 25 Monte Carlo calculations with OpenMC 0.16.0 and ENDF/B-VIII.0
+nuclear data, using the iterated fission probability (IFP) method to obtain Λ and β<sub>eff</sub>.
+They cover 12 drum angles with all drums turned together, 6 states with one drum stuck
+fully out, a set of numerical checks, and one calculation of the KRUSTY simplified VTB
+model.</p>
+<p><strong>Analysis.</strong> Gaussian-process regression, a statistical method that fits a smooth curve
+and its uncertainty to noisy data, gives Λ and β<sub>eff</sub> at any drum angle. Six-group point
+kinetics, the standard simple model of reactor power over time, simulates the power after
+sudden reactivity insertions of 15 to 110 cents. Four simulated pulsed-neutron
+experiments, in which a burst of neutrons is released and its decay is recorded over 1 ns
+to 1 ms, test whether the prompt response follows simple decay laws.</p>
+<p>In the point-kinetics model the reactivity is</p>
+<div class="eq"><div class="m"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ρ</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mi>k</mi></mfrac></mrow><annotation encoding="application/x-tex">\rho=\frac{k-1}{k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="n">(1)</div></div>
+<p>and the power <i>n</i> follows the six-group equations</p>
+<div class="eq"><div class="m"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>n</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>ρ</mi><mo>−</mo><msub><mi>β</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow><mi mathvariant="normal">Λ</mi></mfrac><mtext> </mtext><mi>n</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>c</mi><mi>i</mi></msub><mo separator="true">,</mo><mspace width="2em"/><mfrac><mrow><mi>d</mi><msub><mi>c</mi><mi>i</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><msub><mi>β</mi><mi>i</mi></msub><mi mathvariant="normal">Λ</mi></mfrac><mtext> </mtext><mi>n</mi><mo>−</mo><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>c</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\frac{dn}{dt}=\frac{\rho-\beta_{\mathrm{eff}}}{\Lambda}\,n+\sum_{i=1}^{6}\lambda_i c_i,\qquad \frac{dc_i}{dt}=\frac{\beta_i}{\Lambda}\,n-\lambda_i c_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Λ</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0778em;">eff</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.0788em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8011em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Λ</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div><div class="n">(2)</div></div>
+<p>where <i>c</i><sub><i>i</i></sub> are the delayed-neutron precursor concentrations, <i>λ</i><sub><i>i</i></sub> their decay constants and <i>β</i><sub><i>i</i></sub> their yields, with β<sub>eff</sub> = Σβ<sub>i</sub>. For a subcritical reactor the prompt part of the decay has the time constant</p>
+<div class="eq"><div class="m"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><mfrac><mi mathvariant="normal">Λ</mi><mrow><msub><mi>β</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>−</mo><mi>ρ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau=\frac{\Lambda}{\beta_{\mathrm{eff}}-\rho}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2408em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0778em;">eff</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">ρ</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Λ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="n">(3)</div></div>
+<h2 id="p2-3-results">3. Results</h2>
+<h3>3.1 The generation time changes fifteen-fold with drum angle</h3>
+<p>Λ rises from 40.4 ns with the absorbers facing the core to 600 ns with them facing away
+(Figure 2). Over the normal operating range of 60° to 180°, the increase is a factor of
+10.8 (95% interval 10.4 to 11.3). β<sub>eff</sub> does not change with drum angle and stays at
+0.00706.</p>
+<figure><img src="../../figures/p2_gp_curves.png" alt="Two panels: generation time rising from 40 to 600 nanoseconds with drum angle, and a flat delayed-neutron fraction" loading="lazy"><figcaption>Figure 2. Generation time (left, log scale) and delayed-neutron fraction (right) against drum angle, for all drums turned together and for one drum stuck out. Lines are Gaussian-process fits with 95% bands; points are Monte Carlo results with 95% intervals.</figcaption></figure>
+<p>The most likely explanation is that, as the absorbers turn away, more neutrons survive a
+slow round trip through the reflector. A test that removed the chemical binding of
+beryllium oxide from the scattering data changed Λ by only 3.3 ± 2.4%, which shows that
+the binding itself is not the cause. The return of faster neutrons from the reflector was
+not measured directly, so the explanation remains the most likely one rather than a proven
+one.</p>
+<p>At the same multiplication factor, a reactor with one drum stuck out has a 19–32% longer
+generation time than one with all drums turned together (Figure 3, left). Λ therefore
+depends on how the drums are arranged, not only on how close the reactor is to critical.</p>
+<p>The Gaussian-process model also shows how few calculations are needed. Picking, from the
+12 completed bank calculations, the 8 where the model was least certain predicted the
+other 4 angles to within 1.35%, comparable to the 1.5% noise of a single calculation, and
+better than 94% of all 126 possible eight-point selections (Figure 3, right).</p>
+<figure><img src="../../figures/p2_gp_equal_k_and_design.png" alt="Generation time against multiplication factor for two drum arrangements, and a histogram of selection errors" loading="lazy"><figcaption>Figure 3. Left: at the same multiplication factor, a stuck drum gives a 19–32% longer generation time. Right: prediction error of all 126 possible eight-point selections; the red line marks the selection made by uncertainty-based (active-learning) sampling.</figcaption></figure>
+<h3>3.2 The generation time matters only near prompt critical</h3>
+<p>For reactivity steps of up to 80 cents, the choice of Λ changes the time for the power to
+rise tenfold by less than 0.1% (Figure 4). Delayed neutrons control the power in this
+range, and Λ only shapes the first fraction of a millisecond. At 110 cents, above prompt
+critical, Λ becomes decisive: the tenfold rise takes 139 µs with the drum-dependent value,
+110 µs with the value at the critical drum angle, and 34 µs with the value for all drums
+in.</p>
+<figure><img src="../../figures/p2_kinetics.png" alt="Four panels of reactor power against time after reactivity steps, three curves each" loading="lazy"><figcaption>Figure 4. Reactor power after a sudden reactivity step from critical, for three choices of generation time. Up to 80 cents the curves differ only in the first fraction of a millisecond; at 110 cents the time to a tenfold rise ranges from 34 to 139 µs.</figcaption></figure>
+<h3>3.3 The prompt response does not follow simple decay laws</h3>
+<p>After a neutron pulse, a simple model predicts that the neutron population dies away at
+one rate, or at two rates if the core and reflector behave as separate regions. Neither
+description fits the simulated data: fits with one and two decay rates miss the curves by
+a wide margin, and the core and reflector decay together rather than separately
+(Figure 5).</p>
+<figure><img src="../../figures/p2_pulse_fit.png" alt="Four panels of pulse decay curves on log axes with fitted curves" loading="lazy"><figcaption>Figure 5. Core fission rate and reflector neutron flux after a pulse at time zero, for three NEP-FC states and the KRUSTY simplified VTB model. Dashed and solid lines are one- and two-rate fits; neither follows the data.</figcaption></figure>
+<p>To compare the data with point kinetics without assuming a shape, I computed the local
+decay time at every moment after the pulse (Figure 6). At the most subcritical state
+(k = 0.927) it levels off within about 10% of the point-kinetics value Λ/(β<sub>eff</sub> − ρ).
+Closer to critical (k = 0.960 and 0.980) it keeps rising and only approaches that value
+from below. The KRUSTY simplified VTB model shows no level stretch at all.</p>
+<figure><img src="../../figures/p2_pulse_slope.png" alt="Four panels of local decay time against time, with a red prediction line" loading="lazy"><figcaption>Figure 6. Local decay time after the pulse. A level stretch means a single decay rate; the red line is the point-kinetics prediction. Agreement is within about 10% at k = 0.927; closer to critical the curve only approaches it.</figcaption></figure>
+<h3>3.4 KRUSTY simplified VTB model</h3>
+<p>The same method was applied to the KRUSTY simplified VTB model as a check on the
+calculation. OpenMC gives β<sub>eff</sub> = 0.00692 ± 0.00004 (statistical uncertainty), in
+agreement with the value of 0.0069 obtained for the same model with the Serpent Monte
+Carlo code at Idaho National Laboratory. The model's generation time is 5.2 µs. This
+agreement supports the IFP calculations used throughout this study.</p>
+<h2 id="p2-4-scope-and-limitations">4. Scope and limitations</h2>
+<ul>
+<li>All results are for a cold, zero-power, fresh-fuel core; temperature feedback is not
+  included.</li>
+<li>The pulse simulations follow prompt neutrons only, and the delayed-neutron decay
+  constants are the standard Keepin set for uranium-235.</li>
+<li>Uncertainties are statistical only; uncertainty in the nuclear data is not included.</li>
+</ul>
+<h2 id="p2-5-conclusions">5. Conclusions</h2>
+<ol>
+<li>In a drum-controlled, BeO-reflected space reactor, the generation time changes
+   fifteen-fold with drum angle while the delayed-neutron fraction stays constant. A single
+   fixed generation time does not describe the reactor across its control range.</li>
+<li>The change matters in practice only for fast transients near or above prompt critical,
+   where a poorly chosen value can make predicted power rises up to four times too fast.</li>
+<li>The prompt response to a neutron pulse cannot be captured by one or two decay rates;
+   simple point kinetics holds only well below critical.</li>
+<li>A small set of well-chosen Monte Carlo runs, guided by a Gaussian-process model, is
+   enough to map these parameters across the control range.</li>
+<li>The calculation method reproduces an independent Serpent value of β<sub>eff</sub> for the
+   KRUSTY simplified VTB model.</li>
+</ol>
+<p><strong>Methods:</strong> Monte Carlo (iterated fission probability method) · Gaussian-process regression · active learning · six-group point kinetics</p>
+<p><strong>Tools:</strong> OpenMC 0.16.0 · Python (NumPy, SciPy, scikit-learn, pandas, matplotlib)</p>
+<p><strong>Code:</strong> <a href="https://github.com/prachaya-roy-prithul/nep-fc/tree/main/generation-time">https://github.com/prachaya-roy-prithul/nep-fc/tree/main/generation-time</a></p></div></article>
+</main>
+<footer><span>© 2026 Prachaya Roy Prithul</span><span><a href="https://github.com/prachaya-roy-prithul">GitHub</a></span></footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

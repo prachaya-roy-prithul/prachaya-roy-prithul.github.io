@@ -1,39 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Prachaya Roy Prithul | Research Portfolio</title>
-    <style>
-        body {
-            font-family: Georgia, serif;
-            background: #f8fafc;
-            color: #172b40;
-            max-width: 800px;
-            margin: 100px auto;
-            padding: 30px;
-            line-height: 1.8;
-        }
-        h1 { font-size: 36px; margin-bottom: 0; }
-        h2 { font-size: 22px; }
-        hr { border: 0; border-top: 1px solid #ccd5df; }
-        footer { color: #64748b; margin-top: 40px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prachaya Roy Prithul | Research Portfolio</title>
+<meta name="description" content="Prachaya Roy Prithul, nuclear engineer working on the computational neutronics of space reactors with OpenMC and Gaussian-process surrogate models.">
+<meta name="author" content="Prachaya Roy Prithul">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='#142538'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='#8fb3d6'/%3E%3Cg fill='none' stroke='#8fb3d6' stroke-width='1.6'%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4' transform='rotate%2860 16 16%29'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4' transform='rotate%28120 16 16%29'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
-    <h1>Prachaya Roy Prithul</h1>
-    <p>Graduate Student | Nuclear Engineering</p>
-    <hr>
-    <h2>Research Interests</h2>
-    <ul>
-        <li>Reactor Physics and Computational Neutronics</li>
-        <li>Scientific Machine Learning</li>
-        <li>Space Nuclear Microreactors</li>
-        <li>Fission Surface Power</li>
-        <li>Nuclear Electric Propulsion</li>
-    </ul>
-    <footer>
-        Research portfolio currently being updated.
-    </footer>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="">Prachaya Roy Prithul</a>
+  <nav class="menu" aria-label="Main">
+    <a href="" class="on" aria-current="page">Home</a><a href="research/">Research</a><a href="publications/">Publications</a><a href="cv/">CV</a><a href="contact/">Contact</a>
+    <button class="mode" id="mode" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+
+    <div class="hero solo">
+      <div>
+        <h1>Prachaya Roy Prithul</h1>
+        <p class="lede">I study the computational neutronics of space reactors, using Monte Carlo transport and Gaussian-process surrogate models.</p>
+        <p class="seek"><strong>Seeking</strong> a master's place and funded PhD positions in reactor physics and in space nuclear power and propulsion.</p>
+      </div>
+      <!-- portrait: put the photo in assets/portrait.jpg, remove "solo" above and uncomment the line below -->
+      <!-- <img class="portrait" src="assets/portrait.jpg" alt="Prachaya Roy Prithul" width="760" height="950"> -->
+    </div>
+
+    <figure class="plate">
+      <div class="frame"><img src="figures/nepfc_geometry.png" alt="Three panels of the NEP-FC space reactor: two cross-sections with the ten control drums turned toward and away from the core, and a side view" width="1600" height="560"></div>
+      <figcaption><strong>NEP-FC, the reactor modelled in my research.</strong> OpenMC model with all drums at 0° (a) and 180° (b), and a side view (c). Red: uranium-nitride fuel; blue: helium-xenon coolant; tan: beryllium oxide; black: boron-carbide absorber.</figcaption>
+    </figure>
+
+    <div class="sect about">
+      <h2>About</h2>
+      <p>I am a nuclear engineering graduate with a BSc in Nuclear Science and Engineering from the Military Institute of Science and Technology (MIST), affiliated with Bangladesh University of Professionals. I work independently on the computational neutronics of space microreactors.</p>
+      <p>My recent studies use a reactor I designed for nuclear electric propulsion, NEP-FC, to ask how its control drums behave in time and in combination. The calculations are done in OpenMC, and the analysis combines Gaussian-process regression, point kinetics and sensitivity analysis. The write-ups and all code are public.</p>
+    </div>
+
+    <div class="sect">
+      <h2>Research focus</h2>
+      <div class="focus">
+        <div class="fc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg><h3>Reactor Physics</h3><p>Computational neutronics</p></div>
+        <div class="fc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.8 7l3.4 3.8M6.8 17l3.4-3.8M13.8 10.8L17.2 7M13.8 13.2L17.2 17"/></svg><h3>Scientific Machine Learning</h3><p>Surrogate modelling and UQ</p></div>
+        <div class="fc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><h3>Space Microreactors</h3><p>Fission surface power</p></div>
+        <div class="fc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3 2.5 4.5 6 4.5 9.5v4l-2 2h-5l-2-2v-4c0-3.5 1.5-7 4.5-9.5z"/><circle cx="12" cy="10" r="1.6"/><path d="M7.5 14l-3 3.2v2.8l3-1.6M16.5 14l3 3.2v2.8l-3-1.6M12 18.5v3"/></svg><h3>Nuclear Propulsion</h3><p>Nuclear electric propulsion</p></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <h2>Tools and software</h2>
+      <dl class="dl">
+        <dt>Neutronics</dt><dd>OpenMC</dd>
+        <dt>Programming</dt><dd>Python with NumPy, SciPy, pandas and matplotlib</dd>
+        <dt>Machine learning and statistics</dt><dd>scikit-learn for Gaussian-process regression and active learning; SALib for Sobol sensitivity analysis</dd>
+        <dt>Workflow</dt><dd>Git and GitHub; scripts that regenerate every result and figure from the data</dd>
+      </dl>
+    </div>
+</main>
+<footer><span>© 2026 Prachaya Roy Prithul</span><span><a href="https://github.com/prachaya-roy-prithul">GitHub</a></span></footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

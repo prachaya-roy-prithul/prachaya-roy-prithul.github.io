@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Prachaya Roy Prithul</title>
+<meta name="description" content="Research projects on NEP-FC, a self-designed space reactor for nuclear electric propulsion, modelled in OpenMC.">
+<meta name="author" content="Prachaya Roy Prithul">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='#142538'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='#8fb3d6'/%3E%3Cg fill='none' stroke='#8fb3d6' stroke-width='1.6'%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4' transform='rotate%2860 16 16%29'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4' transform='rotate%28120 16 16%29'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../">Prachaya Roy Prithul</a>
+  <nav class="menu" aria-label="Main">
+    <a href="../">Home</a><a href="../research/" class="on" aria-current="page">Research</a><a href="../publications/">Publications</a><a href="../cv/">CV</a><a href="../contact/">Contact</a>
+    <button class="mode" id="mode" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+
+    <div class="pagehead">
+      <h1>Research</h1>
+      <p>Independent computational research on NEP-FC, a 500 kWth reactor for nuclear electric propulsion that I designed and modelled in OpenMC. Each project has a full write-up, and the code is on GitHub.</p>
+    </div>
+    <a class="entry" href="../research/generation-time/">
+      <div><p class="meta">Reactor kinetics, 2026</p><h2>Neutron Generation Time and Delayed-Neutron Fraction versus Control-Drum Position in a BeO-Reflected Space Fission Core: IFP Monte Carlo, Pulse Response and Surrogate Modelling</h2><p class="s">The neutron generation time of a space reactor changes fifteen-fold as its control drums turn. This study measures the change and shows when it matters.</p></div>
+      <div class="thumb"><img src="../figures/p2_gp_curves.png" alt="Generation time rising with drum angle and flat delayed-neutron fraction" loading="lazy"></div>
+    </a>
+    <a class="entry" href="../research/drum-interaction/">
+      <div><p class="meta">Reactor control, 2026</p><h2>Control-Drum Interaction, Spectral Worth and Stuck-Drum Power Tilt in a BeO-Reflected Space Fission Core: Monte Carlo and Gaussian-Process Analysis</h2><p class="s">Ten control drums, 56 Monte Carlo calculations: the drum worths do not add up, and a stuck drum shifts the power at the core edge by up to 13%.</p></div>
+      <div class="thumb"><img src="../figures/p3_pins.png" alt="Pin power maps with one control drum stuck" loading="lazy"></div>
+    </a>
+    <p class="after"><a href="https://github.com/prachaya-roy-prithul/nep-fc">Code and data for both studies on GitHub</a></p>
+    <div class="reactor">
+      <h2>The reactor</h2>
+      <p>NEP-FC (NEP Fast Core) is a fast-spectrum microreactor for nuclear electric propulsion
+(NEP), in which a reactor generates electricity to power ion or plasma thrusters. It is my
+own conceptual design, made for these studies and modelled in OpenMC. It is not a flight
+design or a validated benchmark: its dimensions and materials were chosen to be
+representative of published space reactor concepts, so the results describe the physics
+and trends of a representative core rather than the performance of a real system.</p>
+<ul>
+<li>A 500 kWth fast reactor, designed for the 100 kWe class.</li>
+<li>217 uranium-nitride fuel pins with highly enriched uranium (HEU, 93% U-235), clad in a
+  niobium alloy (Nb-1Zr) and cooled by a helium-xenon gas mixture; 30 cm active height.</li>
+<li>A 10 cm beryllium-oxide (BeO) reflector holding ten rotating control drums. Each drum
+  carries a 120° boron-carbide absorber. At 0° the absorber faces the core and the reactor
+  is shut down; at 180° it faces away, giving maximum reactivity.</li>
+<li>All calculations are cold (293.6 K) and at zero power, using OpenMC 0.16.0 Monte Carlo
+  transport and ENDF/B-VIII.0 nuclear data.</li>
+<li>Key figures: k = 1.0399 with all drums out and 0.9269 with all drums in, a total drum
+  worth of 11,723 pcm, and a critical drum angle of 104.86°.</li>
+</ul>
+<p>The fuel is HEU because it gives the most compact core, as in KRUSTY and most historical
+space reactor designs. US space nuclear policy (Space Policy Directive-6, 2020) limits HEU
+to missions that would not be viable with other fuels, and current NASA programmes use
+low-enriched fuel below 20% U-235 (HALEU). A HALEU version of NEP-FC would need a larger
+core and reflector.</p>
+    </div>
+</main>
+<footer><span>© 2026 Prachaya Roy Prithul</span><span><a href="https://github.com/prachaya-roy-prithul">GitHub</a></span></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

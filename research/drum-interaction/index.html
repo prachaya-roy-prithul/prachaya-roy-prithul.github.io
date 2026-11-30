@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control-Drum Interaction, Spectral Worth and Stuck-Drum Power Tilt in a BeO-Reflected Space Fission Core: Monte Carlo and Gaussian-Process Analysis | Prachaya Roy Prithul</title>
+<meta name="description" content="Space reactors are usually controlled by rotating drums in the reflector, and control
+models often assume that the drums act independently, so that the effect of any setting
+is the sum of single-drum effects. This study tests that assumption for NEP-FC, a
+self-designed 500 kWth space reactor with">
+<meta name="author" content="Prachaya Roy Prithul">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='#142538'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='#8fb3d6'/%3E%3Cg fill='none' stroke='#8fb3d6' stroke-width='1.6'%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4' transform='rotate%2860 16 16%29'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4' transform='rotate%28120 16 16%29'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../">Prachaya Roy Prithul</a>
+  <nav class="menu" aria-label="Main">
+    <a href="../../">Home</a><a href="../../research/" class="on" aria-current="page">Research</a><a href="../../publications/">Publications</a><a href="../../cv/">CV</a><a href="../../contact/">Contact</a>
+    <button class="mode" id="mode" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<article class="view"><aside class="toc"><p class="toch">Contents</p><a href="#p3-abstract">Abstract</a><a href="#p3-1-introduction">1. Introduction</a><a href="#p3-2-reactor-model-and-methods">2. Reactor model and methods</a><a href="#p3-3-results">3. Results</a><a href="#p3-4-scope-and-limitations">4. Scope and limitations</a><a href="#p3-5-conclusions">5. Conclusions</a><a class="back" href="../">All research</a></aside><div class="body"><nav class="mtoc" aria-label="Contents"><a href="#p3-abstract">Abstract</a><a href="#p3-1-introduction">1. Introduction</a><a href="#p3-2-reactor-model-and-methods">2. Reactor model and methods</a><a href="#p3-3-results">3. Results</a><a href="#p3-4-scope-and-limitations">4. Scope and limitations</a><a href="#p3-5-conclusions">5. Conclusions</a></nav><h1>Control-Drum Interaction, Spectral Worth and Stuck-Drum Power Tilt in a BeO-Reflected Space Fission Core: Monte Carlo and Gaussian-Process Analysis</h1>
+<p class="byline"><strong>Prachaya Roy Prithul</strong> · Independent research · 2026</p>
+<p class="kw"><strong>Keywords:</strong> space nuclear power, control drums, drum interaction, power distribution, Monte Carlo, OpenMC, Gaussian processes, Sobol sensitivity</p>
+<section class="abstract"><h2 id="p3-abstract">Abstract</h2>
+<p>Space reactors are usually controlled by rotating drums in the reflector, and control
+models often assume that the drums act independently, so that the effect of any setting
+is the sum of single-drum effects. This study tests that assumption for NEP-FC, a
+self-designed 500 kWth space reactor with ten drums, using 56 Monte Carlo calculations in OpenMC. The assumption
+fails: summed single-drum worths miss the full bank worth of 11,723 ± 24 pcm by +19% or
+−18%, depending on the starting state. Adjacent drums shadow each other, while drums
+further apart do not interact measurably. The drums absorb mainly fast and intermediate-energy
+ neutrons, and the energy at which they absorb shifts by a factor of about seventeen
+as they turn. A stuck drum changes the power at the edge of the core by up to 13% but
+leaves the hottest pin unchanged. Gaussian-process surrogate models that include drum-pair
+terms predict the reactor better than purely additive ones.</p>
+</section><h2 id="p3-1-introduction">1. Introduction</h2>
+<p>NEP-FC is controlled by ten drums set in its beryllium-oxide reflector. Each drum carries
+a boron-carbide absorber on one side; turning the absorber towards the core lowers the
+reactivity, and turning it away raises it. If the drums act independently, a control
+system needs only ten single-drum curves. If they interact, it needs more. This study
+answers four questions:</p>
+<ol>
+<li>Do the drum worths add up, and which drums interact?</li>
+<li>At which neutron energies do the drums absorb, and does this change as they turn?</li>
+<li>How does the power shape change when one drum is stuck and the others compensate?</li>
+<li>How well can a fast surrogate model predict any drum setting?</li>
+</ol>
+<h2 id="p3-2-reactor-model-and-methods">2. Reactor model and methods</h2>
+<p><strong>Reactor.</strong> NEP-FC (NEP Fast Core) is a self-designed, conceptual 500 kWth fast-spectrum
+microreactor for nuclear electric propulsion; it is not a flight design or a validated
+benchmark. It has 217 uranium-nitride fuel pins with highly enriched uranium (HEU, 93%
+U-235), a 10 cm beryllium-oxide reflector and ten control drums, each carrying a 120°
+boron-carbide absorber. At 0° the absorber faces the core; at 180° it faces away (Figure 1). All
+calculations are for a cold, zero-power, fresh-fuel core.</p>
+<figure><img src="../../figures/nepfc_geometry.png" alt="Three panels of the NEP-FC space reactor: two cross-sections with the ten numbered control drums turned toward and away from the core, and a side view" loading="lazy"><figcaption>Figure 1. The NEP-FC reactor model. (a) All drums at 0°, absorbers facing the core. (b) All drums at 180°, absorbers facing away. (c) Side view through drums 0 and 5. Drums are numbered counter-clockwise from drum 0 on the right.</figcaption></figure>
+<p><strong>Calculations.</strong> I ran 56 Monte Carlo calculations with OpenMC 0.16.0 and ENDF/B-VIII.0
+nuclear data:</p>
+<ul>
+<li>the bank curve, with all ten drums turned together (7 angles);</li>
+<li>single drums, one from each of the three symmetry positions around the core (12);</li>
+<li>drum pairs at all five possible separations (10);</li>
+<li>24 random drum settings, kept aside to test the surrogate models;</li>
+<li>3 pin-by-pin power maps (217 pins), for the normal critical setting and for one drum
+  stuck out or in, with the other nine turned automatically to keep the reactor critical.</li>
+</ul>
+<p>Boron-10 absorption was recorded in fine energy groups for every drum.</p>
+<p>Reactivity is expressed in pcm. The bank worth is the reactivity difference between all drums out and all drums in, and the additive model predicts it as the sum of the worths <i>w</i><sub><i>i</i></sub> of the single drums:</p>
+<div class="eq"><div class="m"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ρ</mi><mo>=</mo><mrow><mo fence="true">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><mo fence="true">)</mo></mrow><mo>×</mo><msup><mn>10</mn><mn>5</mn></msup><mtext> pcm</mtext></mrow><annotation encoding="application/x-tex">\rho=\left(1-\frac{1}{k}\right)\times10^{5}\ \text{pcm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span><span class="mspace"> </span><span class="mord text"><span class="mord">pcm</span></span></span></span></span></span></div><div class="n">(1)</div></div>
+<div class="eq"><div class="m"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>−</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">W_{\mathrm{bank}}=\rho_{\mathrm{out}}-\rho_{\mathrm{in}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">bank</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">out</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">in</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div><div class="n">(2)</div></div>
+<div class="eq"><div class="m"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mn>9</mn></munderover><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">W_{\mathrm{sum}}=\sum_{i=0}^{9}w_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">sum</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.0788em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8011em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">0</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div><div class="n">(3)</div></div>
+<p>Each drum is a cylinder cell in the reflector, moved to its hole and rotated about its own axis:</p>
+<figure class="code"><pre class="hl"><code><span class="c1"># Ten drums in the radial reflector, drum i at phi = 36 deg * i on r = 16.975</span>
+<span class="c1"># each drum cell is moved to its hole and turned so the absorber points along phi + 180 + theta</span>
+
+<span class="n">drum_cells</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">drum_holes</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+    <span class="n">phi</span> <span class="o">=</span> <span class="mf">36.0</span> <span class="o">*</span> <span class="n">i</span>
+    <span class="n">x0</span> <span class="o">=</span> <span class="mf">16.975</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">phi</span><span class="p">))</span>
+    <span class="n">y0</span> <span class="o">=</span> <span class="mf">16.975</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">phi</span><span class="p">))</span>
+    <span class="n">hole</span> <span class="o">=</span> <span class="n">openmc</span><span class="o">.</span><span class="n">ZCylinder</span><span class="p">(</span><span class="n">surface_id</span><span class="o">=</span><span class="mi">41</span> <span class="o">+</span> <span class="n">i</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="o">=</span><span class="n">y0</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">4.70</span><span class="p">)</span>
+    <span class="n">drum_cell</span> <span class="o">=</span> <span class="n">openmc</span><span class="o">.</span><span class="n">Cell</span><span class="p">(</span><span class="n">cell_id</span><span class="o">=</span><span class="mi">31</span> <span class="o">+</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">'drum </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">drum</span><span class="p">,</span> <span class="n">region</span><span class="o">=-</span><span class="n">hole</span> <span class="o">&amp;</span> <span class="o">+</span><span class="n">refl_bot</span> <span class="o">&amp;</span> <span class="o">-</span><span class="n">refl_top</span><span class="p">)</span>
+    <span class="n">drum_cell</span><span class="o">.</span><span class="n">translation</span> <span class="o">=</span> <span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">drum_cell</span><span class="o">.</span><span class="n">rotation</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">phi</span> <span class="o">+</span> <span class="mf">180.0</span> <span class="o">+</span> <span class="n">drum_angles</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">drum_cells</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">drum_cell</span><span class="p">)</span>
+    <span class="n">drum_holes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">hole</span><span class="p">)</span>
+</code></pre><figcaption>Excerpt from <code>nepfc/geometry.py</code> in the repository: each drum is moved to its hole in the reflector and rotated to its angle.</figcaption></figure>
+<p><strong>Surrogate models.</strong> Gaussian-process models, statistical models that predict a result
+and its uncertainty from a set of examples, were trained on 29 calculations to predict
+the multiplication factor k from the ten drum angles. Three versions were compared: one
+that treats the drums as independent, one that adds drum-pair terms, and one that adds
+pair terms and shares parameters between drums in equivalent positions. Sobol
+sensitivity analysis, which splits the variation in k into the share due to each drum
+alone and the share due to drums acting together, was run on the surrogate.</p>
+<h2 id="p3-3-results">3. Results</h2>
+<h3>3.1 Drum worths do not add up</h3>
+<p>All ten drums together are worth 11,723 ± 24 pcm (Figure 2, left). Adding up the worths
+of single drums over-predicts this by 19% when each drum is turned in from the all-out
+state, and under-predicts it by 18% when each drum is turned out from the all-in state.
+Independent-drum control models therefore carry errors of almost a fifth of the total
+worth.</p>
+<figure><img src="../../figures/p3_worths.png" alt="Left: S-shaped reactivity curve against bank angle. Right: interaction against drum separation, large only for adjacent drums" loading="lazy"><figcaption>Figure 2. Left: reactivity with all ten drums turned together. Right: interaction between drum pairs against their separation; positive values mean the two drums together are worth less than the sum of each alone.</figcaption></figure>
+<p>Only neighbouring drums interact measurably. With the other drums withdrawn, two adjacent
+drums together are worth 388 ± 32 pcm less than the sum of each alone; near the critical
+setting the same effect is 98 ± 34 pcm. Drums two or more positions apart show no
+measurable interaction. Pair effects alone over-correct the 19% gap, which shows that
+groups of three or more drums also contribute.</p>
+<h3>3.2 The drums absorb fast and intermediate-energy neutrons</h3>
+<p>The drums absorb mostly fast and intermediate-energy neutrons, not slow (thermal) ones.
+The median energy at which boron-10 absorbs falls from 50 keV with the absorbers facing
+the core to 3 keV with them facing away (Figure 3). Thermal absorption never exceeds 3.9%
+of the total. Turning a drum therefore changes not only how much it absorbs but which
+neutrons it absorbs.</p>
+<figure><img src="../../figures/p3_spectrum.png" alt="Median absorption energy falling and thermal fraction rising with drum angle, on two log axes" loading="lazy"><figcaption>Figure 3. Median boron-10 absorption energy (left axis) and thermal share of absorption (right axis) against drum angle.</figcaption></figure>
+<h3>3.3 A stuck drum tilts the power at the edge of the core</h3>
+<p>With one drum stuck and the other nine turned to compensate, the power in the outer ring
+of pins changes by up to +8.8% (drum stuck out) or −12.6% (drum stuck in), compared with
+normal operation (Figure 4). The hottest pin, at the centre of the core, changes by less
+than its 0.17% statistical uncertainty, and no edge pin becomes hotter than it. A stuck
+drum therefore reshapes the power near the reflector without raising the peak.</p>
+<figure><img src="../../figures/p3_pins.png" alt="Three hexagonal pin maps: normal power shape, and two red-blue maps of power change with one drum stuck" loading="lazy"><figcaption>Figure 4. Left: pin power at the normal critical setting. Middle and right: change in pin power when drum 0 (right side) is stuck out or stuck in and the other nine compensate.</figcaption></figure>
+<h3>3.4 Surrogate models that include drum pairs predict better</h3>
+<p>On the 24 settings kept aside for testing, the model that treats drums as independent
+misses k by 251 pcm on average. Adding drum-pair terms reduces this to 180 pcm, and
+sharing parameters between equivalent drums reduces it to 119 pcm (Figure 5). The
+statistical evidence for including pair terms is decisive. All three models predict k
+slightly too high, by 67–112 pcm, and their uncertainty bands are two to three and a half
+times wider than the actual errors. The training data move one or two drums at a time,
+while the test settings move all ten, where interactions among larger groups of drums
+also act.</p>
+<figure><img src="../../figures/p3_gp_parity.png" alt="Three scatter plots of predicted against computed multiplication factor for three surrogate models" loading="lazy"><figcaption>Figure 5. Surrogate predictions against Monte Carlo results for 24 settings not used in training: independent drums (251 pcm error), with pair terms (180 pcm), and with pair terms and shared parameters (119 pcm).</figcaption></figure>
+<p>The Sobol analysis gives a result that looks surprising at first (Figure 6): when the
+drums move independently within the 60–180° operating range, interactions explain at most
+a few percent of the variation in k. This does not contradict the 19% gap above. The gap
+appears when all ten drums move the same way, so the interactions between neighbours all
+push in one direction and add up to a large offset. When drums move independently, each
+drum's own effect dominates the variation, and the interactions account for little. The
+lower values for drums 6–9 come from how the training calculations were chosen, not from
+the reactor.</p>
+<figure><img src="../../figures/p3_sobol.png" alt="Bar chart of first-order and total sensitivity indices for ten drums" loading="lazy"><figcaption>Figure 6. Sobol sensitivity of k to each drum. The near-equal first-order and total indices show that interactions explain little of the variation when drums move independently.</figcaption></figure>
+<p>Used in reverse, the surrogate finds the drum angle that makes the reactor critical:
+105.37° against 104.86° from a direct Monte Carlo search (Figure 7).</p>
+<figure><img src="../../figures/p3_gp_inversion.png" alt="Three rising curves of multiplication factor against drum angle crossing k = 1" loading="lazy"><figcaption>Figure 7. Surrogate-predicted k against the angle of the moving drums, for all drums together and with one drum stuck. Dotted lines mark the angles found by direct Monte Carlo search.</figcaption></figure>
+<h2 id="p3-4-scope-and-limitations">4. Scope and limitations</h2>
+<ul>
+<li>All results are static, for a cold, zero-power core; temperature feedback and drum
+  motion during transients are not included.</li>
+<li>One drum represents each of the three symmetry positions, and pair interactions were
+  measured relative to drum 0 only, starting from the all-out state. The −18% gap seen
+  from the all-in state is measured but not broken down into pair contributions.</li>
+<li>The best surrogate error (119 pcm) is above the roughly 50 pcm accuracy a control
+  system would need, so the surrogates describe the structure of the interactions rather
+  than serve as control tools.</li>
+<li>Uncertainties are statistical only; uncertainty in the beryllium nuclear data is not
+  included.</li>
+</ul>
+<h2 id="p3-5-conclusions">5. Conclusions</h2>
+<ol>
+<li>Control-drum worths in a BeO-reflected space reactor do not add up: independent-drum
+   models are off by almost a fifth of the bank worth.</li>
+<li>The interaction is local. Adjacent drums shadow each other, more distant drums do not
+   interact measurably as pairs, and groups of three or more drums also contribute.</li>
+<li>The drums absorb mainly fast and intermediate-energy neutrons, and the absorption
+   energy shifts strongly with drum angle.</li>
+<li>A stuck drum reshapes the power at the core edge by up to 13% without raising the
+   peak pin power.</li>
+<li>Surrogate models need drum-pair terms. Interaction has a large effect when drums move
+   together, even though it explains little of the variation when they move
+   independently.</li>
+</ol>
+<p><strong>Methods:</strong> Monte Carlo · Gaussian-process regression (additive and pairwise kernels) · Sobol sensitivity analysis</p>
+<p><strong>Tools:</strong> OpenMC 0.16.0 · Python (NumPy, SciPy, scikit-learn, SALib, pandas, matplotlib)</p>
+<p><strong>Code:</strong> <a href="https://github.com/prachaya-roy-prithul/nep-fc/tree/main/drum-interaction">https://github.com/prachaya-roy-prithul/nep-fc/tree/main/drum-interaction</a></p></div></article>
+</main>
+<footer><span>© 2026 Prachaya Roy Prithul</span><span><a href="https://github.com/prachaya-roy-prithul">GitHub</a></span></footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
