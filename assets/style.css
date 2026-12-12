@@ -152,7 +152,7 @@ footer{border-top:1px solid var(--line);max-width:var(--wrap);margin:0 auto;padd
 @media(max-width:480px){.menu{gap:2px 14px;font-size:14px}.mode{margin-left:0}.top{gap:2px}}
 
 /* research focus cards */
-.about p{max-width:66ch;margin:0 0 1em}.about h2{font-size:26px;line-height:1.25;margin:0 0 14px}
+.about p{max-width:66ch;margin:0 0 1em}.about .seek{max-width:66ch;margin-top:28px}.about h2{font-size:26px;line-height:1.25;margin:0 0 14px}
 .focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:640px){.focus{grid-template-columns:1fr}}
 .fc{border:1px solid var(--line);border-radius:10px;padding:20px 22px 22px;background:var(--bg)}
@@ -163,7 +163,7 @@ footer{border-top:1px solid var(--line);max-width:var(--wrap);margin:0 auto;padd
 /* multi-page site */
 html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .body h2[id],.body h3[id]{scroll-margin-top:20px}
-.hero.solo{grid-template-columns:minmax(0,1fr)}.hero.solo .lede{max-width:44ch}
+.hero.solo{grid-template-columns:minmax(0,1fr)}.hero.solo .lede{max-width:44ch}.hero .about h1{font-size:clamp(34px,4.6vw,52px);line-height:1.08}
 img.portrait{display:block;object-fit:cover;padding:0;aspect-ratio:4/5}
 .skip{position:absolute;left:-999px;top:8px;background:var(--bg);color:var(--acc);padding:8px 12px;z-index:9;font:15px var(--sans)}
 .skip:focus{left:12px}
