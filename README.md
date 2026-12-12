@@ -23,7 +23,6 @@ The menu is repeated at the top of every page, so a new menu item has to be adde
 
 - Portrait: save as `assets/portrait.jpg` and follow the comment in `index.html`.
 - CV: save as `assets/cv.pdf` and follow the comment in `cv/index.html`.
-- Email: follow the comment in `contact/index.html`.
 
 ## Publishing
 
