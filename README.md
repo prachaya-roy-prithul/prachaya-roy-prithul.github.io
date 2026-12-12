@@ -19,10 +19,13 @@ Plain HTML and CSS, no build step and no framework.
 
 The menu is repeated at the top of every page, so a new menu item has to be added to each page.
 
+## CV
+
+The CV page shows `figures/cv_page_*.png` and offers `assets/cv.pdf`. Replace both together when the CV changes.
+
 ## Still to add
 
 - Portrait: save as `assets/portrait.jpg` and follow the comment in `index.html`.
-- CV: save as `assets/cv.pdf` and follow the comment in `cv/index.html`.
 
 ## Publishing
 

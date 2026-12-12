@@ -169,3 +169,15 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 img.portrait{display:block;object-fit:cover;padding:0;aspect-ratio:4/5}
 .skip{position:absolute;left:-999px;top:8px;background:var(--bg);color:var(--acc);padding:8px 12px;z-index:9;font:15px var(--sans)}
 .skip:focus{left:12px}
+
+/* cv viewer */
+.cvhead{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;max-width:860px;margin:0 auto 20px}
+.cvhead h1{font-size:clamp(34px,4.6vw,52px);line-height:1.08;margin:0}
+.cvhead p{margin:0;display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:15.5px}
+.btn{background:var(--acc);color:var(--bg);text-decoration:none;font-weight:500;padding:9px 18px;border-radius:8px}
+.cvview{max-width:860px;margin:0 auto;height:min(80vh,1100px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(6px,1.6vw,16px)}
+.cvview:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sheet{position:relative;background:#fff;margin-bottom:14px}.sheet:last-child{margin-bottom:0}
+.sheet img{display:block;width:100%;height:auto}
+.sheet a{position:absolute}
+@media print{.cvview{height:auto;overflow:visible}}
