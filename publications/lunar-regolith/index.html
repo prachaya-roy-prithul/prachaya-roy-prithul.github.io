@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effect of lunar regolith on control-drum worth and stuck-drum shutdown margin of a drum-controlled KRUSTY-class fast microreactor under lunar south-polar conditions | Prachaya Roy Prithul</title>
+<meta name="description" content="Manuscript in preparation: Effect of lunar regolith on control-drum worth and stuck-drum shutdown margin of a drum-controlled KRUSTY-class fast microreactor under lunar south-polar conditions">
+<meta name="author" content="Prachaya Roy Prithul">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='#142538'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='#8fb3d6'/%3E%3Cg fill='none' stroke='#8fb3d6' stroke-width='1.6'%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4' transform='rotate%2860 16 16%29'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4' transform='rotate%28120 16 16%29'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../">Prachaya Roy Prithul</a>
+  <nav class="menu" aria-label="Main">
+    <a href="../../">Home</a><a href="../../research/">Research</a><a href="../../publications/" class="on" aria-current="page">Publications</a><a href="../../cv/">CV</a><a href="../../contact/" >Contact</a>
+    <button class="mode" id="mode" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<article class="view"><aside class="toc"><p class="toch">Contents</p><a href="#overview">Overview</a><a href="#what-i-did">What I did</a><a href="#results">Results</a><a href="#figures">Figures</a><a href="#tools-code-and-references">Tools, code and references</a><a class="back" href="../">All publications</a></aside><div class="body"><nav class="mtoc" aria-label="Contents"><a href="#overview">Overview</a><a href="#what-i-did">What I did</a><a href="#results">Results</a><a href="#figures">Figures</a><a href="#tools-code-and-references">Tools, code and references</a></nav><h1>Effect of lunar regolith on control-drum worth and stuck-drum shutdown margin of a drum-controlled KRUSTY-class fast microreactor under lunar south-polar conditions</h1>
+<p class="byline"><strong>Prachaya Roy Prithul</strong></p>
+<p class="kw"><strong>Sole-author study · simulations complete · manuscript in preparation</strong></p>
+<h2 id="overview">Overview</h2>
+<p>Starting from the KRUSTY model of my first study, I retuned the reactor for lunar use and measured how surrounding regolith changes its control-drum worth and stuck-drum shutdown margin. With a 5 cm vacuum standoff between reactor and regolith, the regolith raises total drum worth from $9.35 in vacuum to between $9.40 (flat ground) and $10.25 (full burial), and uses between 9¢ and $1.05 of the design's $5.98 stuck-drum margin. With the regolith in contact with the reactor, the rim-pit value rises from 77.5¢ to $1.11.</p>
+<h2 id="what-i-did">What I did</h2>
+<ul>
+<li><strong>Model checks.</strong> The rebuilt base model reproduces the k-eff values of my first study to −2 ± 12 pcm (4 heat pipes, ENDF/B-VIII.0) and +3 ± 13 pcm (8 heat pipes, ENDF/B-VII.0). The KRUSTY benchmark BeO increment (cases 1 to 2, a 1/8-inch rise in reflector height) is 267 ± 15 pcm in OpenMC, against 279 pcm from the measured k-eff values and 280 pcm in the simplified benchmark model.</li>
+<li><strong>Lunar design.</strong> 8 drums sit at the outer edge of a BeO ring of 21.0 cm outer radius. With the drums out the excess is +$2.45; total drum worth is $9.35; with drum 1 stuck out the margin is $5.98 (β<sub>eff</sub> = 0.00697 ± 0.00003).</li>
+<li><strong>Regolith.</strong> Four Apollo soils (65501, 10084, 14163, 67601) with water ice at 0, 2.7, 5.6 and 8.5 wt%. I processed nuclear data for 68 isotopes with NJOY at 115 K and 140 K. The rim soil is at 140 K, from Lunar Reconnaissance Orbiter Diviner south-polar data around the Shackleton rim; the cold-trap soil is at 115 K.</li>
+<li><strong>Geometries.</strong> Pit, full burial, berms, a wall and flat ground, plus 10 and 30 cm dry shells, all with a 5 cm vacuum standoff. The rim pit was also run at 0 and 10 cm.</li>
+<li><strong>Scale.</strong> 69 production simulations at 200,000 particles × 800 batches (100 inactive), giving 1.4 × 10⁸ active histories and σ = 6.3–7.5 pcm each; 67 ran on a 96-vCPU cloud server.</li>
+</ul>
+<h2 id="results">Results</h2>
+<table>
+<thead><tr><th scope="col">Case (rim soil, drum 1 stuck)</th><th scope="col">Standoff</th><th scope="col">Margin consumed (¢, σ 1.34–1.45)</th></tr></thead>
+<tbody>
+<tr><td>Flat ground</td><td>5 cm</td><td>8.96</td></tr>
+<tr><td>Berms, top at fuel bottom / mid-plane / fuel top</td><td>5 cm</td><td>16.49 / 35.77 / 59.33</td></tr>
+<tr><td>Wall facing drum 1</td><td>5 cm</td><td>22.95</td></tr>
+<tr><td>Pit</td><td>5 cm</td><td>77.46</td></tr>
+<tr><td>Full burial</td><td>5 cm</td><td>105.02</td></tr>
+<tr><td>Pit</td><td>10 cm</td><td>57.89</td></tr>
+<tr><td>Pit</td><td>0 cm (contact)</td><td>111.00</td></tr>
+</tbody>
+</table>
+<p>In the cold-trap pit, water ice at 0, 2.7, 5.6 and 8.5 wt% gives 77.97, 65.33, 58.86 and 54.65¢ (σ 1.37–1.44); the largest ice effect, −23.3 ± 1.5¢ at 8.5 wt%, is smaller than the +33.5 ± 1.4¢ from regolith contact in the rim pit. Soil type changes the rim-pit value by +0.37, +0.48 and −0.21¢ (mare, KREEP and feldspathic against the rim soil, each ±1.4¢), within the statistical uncertainty.</p>
+<h2 id="figures">Figures</h2>
+<figure><a href="../../figures/regolith_geometries.png"><img src="../../figures/regolith_geometries.png" alt="Six emplacement geometries in x-z section" width="2200" height="1518" loading="lazy"></a><figcaption>Figure 1. Emplacement geometries: (a) pit, (b) pit with a 30 cm dry shell, (c) fully buried, (d) flat ground, (e) berms, (f) wall facing drum 1.</figcaption></figure>
+<figure><a href="../../figures/regolith_ice.png"><img src="../../figures/regolith_ice.png" alt="Excess gained and margin consumed against ice content" width="2200" height="632" loading="lazy"></a><figcaption>Figure 2. Cold-trap pit: excess gained with the drums out (a) and stuck-drum margin consumed (b) against ice content.</figcaption></figure>
+<h2 id="tools-code-and-references">Tools, code and references</h2>
+<p>OpenMC 0.16.0 (CSG geometry, tallies, iterated-fission-probability kinetics) and Python, with ENDF/B-VIII.0 and ENDF/B-VII.0 nuclear data. NJOY2016 for processing regolith nuclear data for 68 isotopes at 115 K and 140 K. Google Cloud: 67 of the 69 production simulations ran on a 96-vCPU server. The code will be released in a public GitHub repository.</p>
+<p>References: Stolte et al., Benchmark of KRUSTY Component Critical Configurations, Nuclear Technology 208 (2022), Tables I, IX and X (cases, experimental k-eff and simplified benchmark-model k-eff).</p>
+</div></article>
+</main>
+<footer><span>© 2026 Prachaya Roy Prithul</span><span><a href="https://github.com/prachaya-roy-prithul">GitHub</a></span></footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification of an OpenMC model of the INL VTB simplified KRUSTY model against Serpent, with control-drum worth, radial reflector effects and burnup reactivity of a drum-controlled variant | Prachaya Roy Prithul</title>
+<meta name="description" content="Manuscript in preparation: Verification of an OpenMC model of the INL VTB simplified KRUSTY model against Serpent, with control-drum worth, radial reflector effects and burnup reactivity of a drum-controlled variant">
+<meta name="author" content="Prachaya Roy Prithul">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='#142538'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='#8fb3d6'/%3E%3Cg fill='none' stroke='#8fb3d6' stroke-width='1.6'%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4' transform='rotate%2860 16 16%29'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.4' transform='rotate%28120 16 16%29'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../">Prachaya Roy Prithul</a>
+  <nav class="menu" aria-label="Main">
+    <a href="../../">Home</a><a href="../../research/">Research</a><a href="../../publications/" class="on" aria-current="page">Publications</a><a href="../../cv/">CV</a><a href="../../contact/" >Contact</a>
+    <button class="mode" id="mode" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<article class="view"><aside class="toc"><p class="toch">Contents</p><a href="#overview">Overview</a><a href="#what-i-did">What I did</a><a href="#results">Results</a><a href="#figures">Figures</a><a href="#tools-and-scale">Tools and scale</a><a class="back" href="../">All publications</a></aside><div class="body"><nav class="mtoc" aria-label="Contents"><a href="#overview">Overview</a><a href="#what-i-did">What I did</a><a href="#results">Results</a><a href="#figures">Figures</a><a href="#tools-and-scale">Tools and scale</a></nav><h1>Verification of an OpenMC model of the INL VTB simplified KRUSTY model against Serpent, with control-drum worth, radial reflector effects and burnup reactivity of a drum-controlled variant</h1>
+<p class="byline"><strong>Prachaya Roy Prithul</strong> · Dec 12, 2026</p>
+<p class="kw"><strong>Sole-author study · simulations complete · manuscript in preparation</strong></p>
+<h2 id="overview">Overview</h2>
+<p>I built an OpenMC model of the KRUSTY reactor from the INL Virtual Test Bed simplified KRUSTY model and verified it against Serpent: k-eff matches the reference values to within 4 pcm (ENDF/B-VIII.0) and 7 pcm (ENDF/B-VII.0). I then added eight control drums to the radial BeO reflector and analysed the drum-controlled variant: its drum worth, the effect of reflector material and thickness, and 15-year depletion of both the base model and the variant.</p>
+<h2 id="what-i-did">What I did</h2>
+<ul>
+<li><strong>Verification.</strong> Built the model from the INL Virtual Test Bed simplified KRUSTY model and compared its k-eff with the Serpent reference values for ENDF/B-VIII.0 and ENDF/B-VII.0, using 200,000 particles × 1,100 batches.</li>
+<li><strong>Drum-controlled variant.</strong> Added 8 control drums to the radial BeO reflector and computed drum worth from rotation runs, with β<sub>eff</sub> from OpenMC's iterated-fission-probability kinetics tallies.</li>
+<li><strong>Reflector material and thickness.</strong> Ran 50 cases covering 7 reflector materials at 5 thicknesses (11.9–19.9 cm), at 100,000 particles × 350 batches.</li>
+<li><strong>Depletion.</strong> Ran the base model and the drum-controlled variant (all drums out) for 15 years at 4.3 kWt.</li>
+</ul>
+<h2 id="results">Results</h2>
+<table>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>k-eff, ENDF/B-VIII.0</td><td>1.00077 ± 0.00006 (Serpent 1.00081 ± 0.00003)</td></tr>
+<tr><td>k-eff, ENDF/B-VII.0</td><td>1.00599 ± 0.00006 (Serpent 1.00592 ± 0.00003)</td></tr>
+<tr><td>Total drum worth, 8 drums</td><td>8,919 ± 24 pcm ($12.98 ± 0.14)</td></tr>
+<tr><td>All drums out, against the base model</td><td>−4,236 ± 17 pcm ($6.17); k-eff = 0.960</td></tr>
+<tr><td>Drum worth with Be / BeO / MgO reflector</td><td>10,711–10,785 / 8,934–9,069 / 4,695–4,853 pcm</td></tr>
+<tr><td>BeO reflector thickened from 11.9 to 19.9 cm, all drums out</td><td>−68 ± 22 pcm</td></tr>
+<tr><td>BeO reflector thickened from 11.9 to 19.9 cm, no drums</td><td>+1,592 ± 22 pcm</td></tr>
+<tr><td>Depletion, 15 years at 4.3 kWt</td><td>−70 ± 15 pcm (base model); −50 ± 16 pcm (drum variant, all drums out)</td></tr>
+</tbody>
+</table>
+<p>Dollar values use β<sub>eff</sub> = 0.00687 ± 0.00007.</p>
+<h2 id="figures">Figures</h2>
+<figure><a href="../../figures/krusty_geometry.png"><img src="../../figures/krusty_geometry.png" alt="OpenMC geometry of the KRUSTY model, x-z section" width="2200" height="1563" loading="lazy"></a><figcaption>Figure 1. OpenMC geometry of the KRUSTY model with 4 heat pipes, x-z section at y = 0.</figcaption></figure>
+<figure><a href="../../figures/krusty_drum_worth.png"><img src="../../figures/krusty_drum_worth.png" alt="Integral and differential drum worth against drum angle" width="2100" height="900" loading="lazy"></a><figcaption>Figure 2. Drum-controlled variant: integral drum worth ($) and differential worth (cents per degree) against drum angle, 0 to 180°.</figcaption></figure>
+<h2 id="tools-and-scale">Tools and scale</h2>
+<p>OpenMC 0.16.0 (CSG geometry, tallies, iterated-fission-probability kinetics, depletion) and Python, with ENDF/B-VIII.0 and ENDF/B-VII.0 nuclear data. 73 eigenvalue and 2 depletion calculations.</p>
+<p>Reference values: INL Virtual Test Bed, Simplified KRUSTY Monte Carlo Model, Table 2 (Serpent).</p>
+</div></article>
+</main>
+<footer><span>© 2026 Prachaya Roy Prithul</span><span><a href="https://github.com/prachaya-roy-prithul">GitHub</a></span></footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
